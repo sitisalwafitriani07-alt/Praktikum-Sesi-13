@@ -1,0 +1,47 @@
+import java.util.Scanner;
+
+public class LinearSearchMahasiswa {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // Data mahasiswa
+        String[] nim = {
+            "2025001", "2025002", "2025003", "2025004", "2025005"
+        };
+
+        String[] nama = {
+            "siti", "widi", "salwaf", "karin", "salza"
+        };
+
+        System.out.print("Masukkan nama mahasiswa yang dicari: ");
+        String cariNama = input.nextLine();
+
+        boolean ditemukan = false;
+        int indeks = -1;
+        int perbandingan = 0;
+
+        // Linear Search
+        for (int i = 0; i < nama.length; i++) {
+            perbandingan++;
+            if (nama[i].equalsIgnoreCase(cariNama)) {
+                ditemukan = true;
+                indeks = i;
+                break;
+            }
+        }
+
+        // Output hasil
+        System.out.println("\nHasil Pencarian:");
+        if (ditemukan) {
+            System.out.println("Status            : Ditemukan");
+            System.out.println("NIM               : " + nim[indeks]);
+            System.out.println("Nama              : " + nama[indeks]);
+            System.out.println("Posisi Indeks     : " + indeks);
+        } else {
+            System.out.println("Status            : Tidak ditemukan");
+            System.out.println("Posisi Indeks     : -1");
+        }
+
+        System.out.println("Jumlah Perbandingan: " + perbandingan);
+    }
+}
